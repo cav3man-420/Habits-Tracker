@@ -1,0 +1,121 @@
+.event-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.event-dialog {
+  background: #171717;
+  border: 1px solid #F25623;
+  padding: 24px;
+  min-width: 400px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.2s ease-out;
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #2a2a2a;
+  padding-bottom: 12px;
+}
+
+.event-header h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: #F25623;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.event-close {
+  background: transparent;
+  border: none;
+  color: #4D4D4D;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.1s;
+}
+
+.event-close:hover {
+  color: #F25623;
+}
+
+.event-form-group {
+  margin-bottom: 16px;
+}
+
+.event-form-group label {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #4D4D4D;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.event-input {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #4D4D4D;
+  color: #DEDEDE;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  padding: 8px 12px;
+  outline: none;
+  letter-spacing: 1px;
+  transition: border-color 0.15s;
+}
+
+.event-input:focus {
+  border-color: #F25623;
+}
+
+.event-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.event-colors {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.event-color-btn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.1s;
+}
+
+.event-color-btn:hover {
+  transform: scale(1.1);
+}
+
+.event-color-btn.selected {
+  border-color: #DEDEDE;
+}
+
+.event-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
