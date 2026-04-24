@@ -28,7 +28,10 @@ export const AuthProvider = ({ children }) => {
     return () => subscription.unsubscribe()
   }, [])
 
-  const login = async (email, password) => {
+  const login = async (username, password) => {
+    // Convert username to email format for Supabase
+    const email = `${username.toLowerCase()}@habit-tracker.local`
+    
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,

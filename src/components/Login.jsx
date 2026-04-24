@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import './Login.css'
 
 export const Login = () => {
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -15,7 +15,7 @@ export const Login = () => {
     setLoading(true)
 
     try {
-      await login(email, password)
+      await login(username, password)
     } catch (err) {
       setError(err.message || 'Error al iniciar sesión')
     } finally {
@@ -33,13 +33,13 @@ export const Login = () => {
 
         <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-form-group">
-            <label>EMAIL</label>
+            <label>USUARIO</label>
             <input
-              type="email"
+              type="text"
               className="login-input"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Ingresa tu email"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Ingresa tu usuario"
               disabled={loading}
             />
           </div>
