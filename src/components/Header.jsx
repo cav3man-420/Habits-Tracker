@@ -1,6 +1,9 @@
+import { useNavigate } from 'react-router-dom'
 import './Header.css'
 
 export const Header = ({ pctToday, avgPct, totalStreak, onLogout }) => {
+  const navigate = useNavigate()
+
   return (
     <div className="ht-header">
       <div>
@@ -21,11 +24,16 @@ export const Header = ({ pctToday, avgPct, totalStreak, onLogout }) => {
           <div className="ht-stat-label">RACHA</div>
         </div>
       </div>
-      {onLogout && (
-        <button className="ht-btn ht-btn-sm header-logout-btn" onClick={onLogout}>
-          CERRAR SESION
+      <div className="ht-header-actions">
+        <button className="ht-btn ht-btn-sm" onClick={() => navigate('/cronometro')}>
+          CRONÓMETRO
         </button>
-      )}
+        {onLogout && (
+          <button className="ht-btn ht-btn-sm header-logout-btn" onClick={onLogout}>
+            CERRAR SESION
+          </button>
+        )}
+      </div>
     </div>
   )
 }

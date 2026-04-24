@@ -27,14 +27,16 @@
 }
 
 .header-logout-btn {
-  position: absolute;
-  top: -10px;
-  right: 0;
   font-size: 16px;
   padding: 4px 8px;
   border-color: #4D4D4D;
   color: #4D4D4D;
-  z-index: 10;
+}
+
+.ht-header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 .header-logout-btn:hover {

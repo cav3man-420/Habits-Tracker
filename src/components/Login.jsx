@@ -1,28 +1,25 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import './Login.css'
 
 export const Login = () => {
-  const navigate = useNavigate()
-  const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
+  const [loading, setLoading] = useState(false)
   const { login } = useAuth()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
-    setIsLoading(true)
+    setLoading(true)
 
     try {
-      await login(username, password)
-      navigate('/')
+      await login(email, password)
     } catch (err) {
       setError(err.message || 'Error al iniciar sesión')
     } finally {
-      setIsLoading(false)
+      setLoading(false)
     }
   }
 
@@ -31,35 +28,31 @@ export const Login = () => {
       <div className="login-box">
         <div className="login-header">
           <h1 className="login-title">HABIT // TRACKER</h1>
-          <p className="login-subtitle">ACCESO RESTRINGIDO</p>
+          <p className="login-subtitle">Sistema de seguimiento — 2026</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="login-form">
+        <form className="login-form" onSubmit={handleSubmit}>
           <div className="login-form-group">
-            <label htmlFor="username">USUARIO</label>
+            <label>EMAIL</label>
             <input
-              id="username"
-              type="text"
+              type="email"
               className="login-input"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Ingrese su usuario"
-              required
-              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Ingresa tu email"
+              disabled={loading}
             />
           </div>
 
           <div className="login-form-group">
-            <label htmlFor="password">CONTRASEÑA</label>
+            <label>CONTRASEÑA</label>
             <input
-              id="password"
               type="password"
               className="login-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Ingrese su contraseña"
-              required
-              autoComplete="current-password"
+              placeholder="Ingresa tu contraseña"
+              disabled={loading}
             />
           </div>
 
@@ -70,19 +63,15 @@ export const Login = () => {
             </div>
           )}
 
-          <button
-            type="submit"
-            className="login-button"
-            disabled={isLoading}
-          >
-            {isLoading ? 'VERIFICANDO...' : 'INICIAR SESIÓN'}
+          <button type="submit" className="login-button" disabled={loading}>
+            {loading ? 'CARGANDO...' : 'INICIAR SESIÓN'}
           </button>
         </form>
 
         <div className="login-footer">
           <p className="login-security-note">
             <span className="security-icon">🔒</span>
-            Conexión segura encriptada
+            Sesión segura con Supabase Auth
           </p>
         </div>
       </div>

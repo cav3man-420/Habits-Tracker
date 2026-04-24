@@ -12,6 +12,7 @@ import { Calendar } from './components/Calendar'
 import { EventDialog } from './components/EventDialog'
 import { Login } from './components/Login'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { Cronometro } from './components/Cronometro'
 import './App.css'
 
 function HabitTrackerApp() {
@@ -211,6 +212,14 @@ function App() {
         element={
           <ProtectedRoute>
             <HabitTrackerApp />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cronometro"
+        element={
+          <ProtectedRoute>
+            <Cronometro />
           </ProtectedRoute>
         }
       />

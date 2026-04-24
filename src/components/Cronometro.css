@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap');
+
+.cronometro-root {
+  background: #171717;
+  color: #F25623;
+  font-family: 'Space Mono', monospace;
+  padding: 24px;
+  min-height: 600px;
+  border-radius: 0;
+  animation: fadeIn 0.3s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .cronometro-root {
+    padding: 16px;
+  }
+}
+
+.cronometro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #F25623;
+  padding-bottom: 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.cronometro-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: #F25623;
+  letter-spacing: 4px;
+  margin: 0 0 8px 0;
+  line-height: 1;
+}
+
+.cronometro-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #4D4D4D;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.cronometro-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 40px;
+  padding: 32px 48px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  animation: slideIn 0.3s ease-out;
+}
+
+@media (max-width: 768px) {
+  .cronometro-display {
+    padding: 24px 32px;
+    gap: 4px;
+  }
+}
+
+.cronometro-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  color: #DEDEDE;
+  letter-spacing: 2px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .cronometro-time {
+    font-size: 72px;
+  }
+}
+
+.cronometro-time-small {
+  font-size: 60px;
+  color: #F25623;
+}
+
+@media (max-width: 768px) {
+  .cronometro-time-small {
+    font-size: 36px;
+  }
+}
+
+.cronometro-separator {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px;
+  color: #4D4D4D;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .cronometro-separator {
+    font-size: 72px;
+  }
+}
+
+.cronometro-separator-small {
+  font-size: 60px;
+  color: #4D4D4D;
+}
+
+@media (max-width: 768px) {
+  .cronometro-separator-small {
+    font-size: 36px;
+  }
+}
+
+.cronometro-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .cronometro-controls {
+    gap: 12px;
+    width: 100%;
+  }
+  
+  .cronometro-btn {
+    flex: 1;
+    min-width: 100px;
+  }
+}
+
+.cronometro-btn {
+  background: rgba(242, 86, 35, 0.1);
+  border: 2px solid #F25623;
+  color: #F25623;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  padding: 12px 32px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.cronometro-btn:hover:not(:disabled) {
+  background: #F25623;
+  color: #171717;
+}
+
+.cronometro-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: #4D4D4D;
+  color: #4D4D4D;
+}
+
+.cronometro-btn-primary {
+  border-width: 2px;
+  font-size: 14px;
+  padding: 14px 40px;
+}
+
+.cronometro-btn-pause {
+  border-color: #4D4D4D;
+  color: #4D4D4D;
+}
+
+.cronometro-btn-pause:hover:not(:disabled) {
+  background: #4D4D4D;
+  color: #171717;
+}
+
+.cronometro-btn-secondary {
+  background: rgba(77, 77, 77, 0.2);
+  border-color: #6B6B6B;
+  color: #DEDEDE;
+}
+
+.cronometro-btn-secondary:hover:not(:disabled) {
+  background: #6B6B6B;
+  color: #171717;
+}
+
+.cronometro-btn-back {
+  background: rgba(77, 77, 77, 0.2);
+  border-color: #6B6B6B;
+  color: #DEDEDE;
+  padding: 8px 16px;
+  font-size: 11px;
+}
+
+.cronometro-btn-back:hover {
+  background: #6B6B6B;
+  color: #171717;
+}
+
+@media (max-width: 768px) {
+  .cronometro-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+.cronometro-laps {
+  width: 100%;
+  max-width: 600px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@media (max-width: 768px) {
+  .cronometro-laps {
+    padding: 16px;
+  }
+}
+
+.cronometro-laps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.cronometro-laps-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  color: #DEDEDE;
+  letter-spacing: 2px;
+}
+
+.cronometro-laps-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #4D4D4D;
+  letter-spacing: 1px;
+}
+
+.cronometro-laps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.cronometro-lap-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(242, 86, 35, 0.04);
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  animation: slideIn 0.2s ease-out;
+}
+
+.cronometro-lap-row:hover {
+  background: rgba(242, 86, 35, 0.08);
+  border-color: #2a2a2a;
+}
+
+@media (max-width: 768px) {
+  .cronometro-lap-row {
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  
+  .cronometro-lap-diff {
+    grid-column: 1 / -1;
+    font-size: 10px;
+  }
+}
+
+.cronometro-lap-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  color: #F25623;
+  letter-spacing: 1px;
+}
+
+.cronometro-lap-time {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: #DEDEDE;
+  letter-spacing: 1px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cronometro-lap-diff {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: #4D4D4D;
+  letter-spacing: 1px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Scrollbar styling */
+.cronometro-laps-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cronometro-laps-list::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.cronometro-laps-list::-webkit-scrollbar-thumb {
+  background: #4D4D4D;
+  border-radius: 3px;
+}
+
+.cronometro-laps-list::-webkit-scrollbar-thumb:hover {
+  background: #F25623;
+}
